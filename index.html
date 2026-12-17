@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Study Tracker 2026-27</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header>
+
+        <h1>My Study Tracker 🌷</h1>
+
+        <p id="today"></p>
+
+        <!-- ANALOG AND DIGITAL CLOCK -->
+
+        <div class="clock-widget">
+
+            <div class="analog-clock">
+
+                <div class="clock-number n12">XII</div>
+                <div class="clock-number n1">I</div>
+                <div class="clock-number n2">II</div>
+                <div class="clock-number n3">III</div>
+                <div class="clock-number n4">IV</div>
+                <div class="clock-number n5">V</div>
+                <div class="clock-number n6">VI</div>
+                <div class="clock-number n7">VII</div>
+                <div class="clock-number n8">VIII</div>
+                <div class="clock-number n9">IX</div>
+                <div class="clock-number n10">X</div>
+                <div class="clock-number n11">XI</div>
+
+                <div class="clock-hand hour-hand" id="hourHand"></div>
+                <div class="clock-hand minute-hand" id="minuteHand"></div>
+                <div class="clock-hand second-hand" id="secondHand"></div>
+
+                <div class="clock-center"></div>
+
+            </div>
+
+            <div class="digital-time">
+
+                <p>♡ Current Time ♡</p>
+
+                <h3 id="liveClock">00:00:00</h3>
+
+                <small>Indian Standard Time</small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         DAILY SUMMARY
+    =========================================== -->
+
+    <section>
+
+        <h2>Daily Summary 🌸</h2>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>Study Hours</h3>
+                <p id="totalHours">0 hrs</p>
+            </div>
+
+            <div class="card">
+                <h3>Tasks Completed</h3>
+                <p id="completedTasks">0/0</p>
+            </div>
+
+            <div class="card">
+                <h3>Backlog Hours</h3>
+                <p id="pendingBacklogs">0 hrs</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         ALL-TIME STATISTICS
+    =========================================== -->
+
+    <section>
+
+        <h2>My Overall Progress 📈</h2>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>Total Study Hours</h3>
+                <p id="allTimeHours">0 hrs</p>
+            </div>
+
+            <div class="card">
+                <h3>Tasks Completed</h3>
+                <p id="allTimeTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Study Days</h3>
+                <p id="allTimeDays">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         DAILY STUDY TARGET
+    =========================================== -->
+
+    <section>
+
+        <h2>Daily Study Target 🎯</h2>
+
+        <label for="dailyTarget">Target Hours:</label>
+
+        <input
+            type="number"
+            id="dailyTarget"
+            value="5"
+            min="0"
+            step="0.5"
+        >
+
+        <div class="alert-box" id="studyAlert">
+            Start studying!
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         STUDY CALENDAR
+    =========================================== -->
+
+    <section>
+
+        <h2>Study Calendar 📅</h2>
+
+        <div class="view-buttons">
+
+            <button type="button" onclick="setCalendarView('week')">
+                Weekly
+            </button>
+
+            <button type="button" onclick="setCalendarView('month')">
+                Monthly
+            </button>
+
+            <button type="button" onclick="setCalendarView('year')">
+                Yearly
+            </button>
+
+        </div>
+
+        <!-- YEAR SELECTION -->
+
+        <div class="year-selection">
+
+            <label for="calendarYear">Select Year:</label>
+
+            <select
+                id="calendarYear"
+                onchange="selectCalendarYear()"
+            ></select>
+
+        </div>
+
+        <!-- CALENDAR NAVIGATION -->
+
+        <div class="calendar-header">
+
+            <button type="button" onclick="changePeriod(-1)">
+                ❮
+            </button>
+
+            <h3 id="monthYear"></h3>
+
+            <button type="button" onclick="changePeriod(1)">
+                ❯
+            </button>
+
+        </div>
+
+        <!-- PERIOD SUMMARY -->
+
+        <div class="period-summary">
+
+            <div>
+                <small>Total Hours</small>
+                <h3 id="periodHours">0 hrs</h3>
+            </div>
+
+            <div>
+                <small>Tasks Completed</small>
+                <h3 id="periodTasks">0/0</h3>
+            </div>
+
+            <div>
+                <small>Study Days</small>
+                <h3 id="periodDays">0</h3>
+            </div>
+
+        </div>
+
+        <div id="calendar"></div>
+
+        <p class="legend">
+
+            <span class="green-dot"></span>
+            Target achieved
+
+            <span class="yellow-dot"></span>
+            Study recorded
+
+            <span class="red-dot"></span>
+            No study
+
+        </p>
+<div class="exam-period-legend">
+    <span><span class="midsem-period-dot"></span>Midsem period</span>
+    <span><span class="endsem-period-dot"></span>Endsem period</span>
+</div>
+    </section>
+
+
+    <!-- ==========================================
+         EXAM PLANNER
+    =========================================== -->
+
+    <section id="examPlanner">
+
+        <h2>Exam Planner 🎓</h2>
+
+        <p>
+            Plan your midsem and endsem examinations
+            and keep track of the days remaining.
+        </p>
+
+
+        <!-- ======================================
+             EXAM PERIOD PLANNER
+             For dates announced before the
+             subject-wise timetable is released.
+        ======================================= -->
+
+        <div class="exam-period-planner">
+
+            <h3>Examination Period 📆</h3>
+
+            <p>
+                Enter the overall examination week when
+                your college announces it. You do not
+                need to know the subject-wise dates yet.
+            </p>
+
+
+            <!-- MIDSEM PERIOD -->
+
+            <div class="exam-period-card">
+
+                <h4>Midsem Examination Period</h4>
+
+                <label for="midsemStartDate">
+                    Midsem Start Date:
+                </label>
+
+                <input
+                    type="date"
+                    id="midsemStartDate"
+                >
+
+                <label for="midsemEndDate">
+                    Midsem End Date:
+                </label>
+
+                <input
+                    type="date"
+                    id="midsemEndDate"
+                >
+
+            </div>
+
+
+            <!-- ENDSEM PERIOD -->
+
+            <div class="exam-period-card">
+
+                <h4>Endsem Examination Period</h4>
+
+                <label for="endsemStartDate">
+                    Endsem Start Date:
+                </label>
+
+                <input
+                    type="date"
+                    id="endsemStartDate"
+                >
+
+                <label for="endsemEndDate">
+                    Endsem End Date:
+                </label>
+
+                <input
+                    type="date"
+                    id="endsemEndDate"
+                >
+
+            </div>
+
+
+            <!-- SAVE AND CLEAR PERIODS -->
+
+            <div class="entry-form">
+
+                <button
+                    type="button"
+                    onclick="saveExamPeriods()"
+                >
+                    Save Examination Periods
+                </button>
+
+                <button
+                    type="button"
+                    onclick="clearExamPeriods()"
+                >
+                    Clear Periods
+                </button>
+
+            </div>
+
+            <p
+                id="examPeriodStatus"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+
+        <!-- ======================================
+             EXAM COUNTDOWNS
+        ======================================= -->
+
+        <div class="exam-countdown">
+
+            <div class="card">
+
+                <h3>Next Midsem</h3>
+
+                <p id="midsemCountdown">
+                    No exam added
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Next Endsem</h3>
+
+                <p id="endsemCountdown">
+                    No exam added
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             ADD INDIVIDUAL SUBJECT EXAM
+        ======================================= -->
+
+        <h3>Add an Exam</h3>
+
+        <p>
+            Once your detailed timetable is released,
+            add the exact date of each subject examination here.
+        </p>
+
+        <div class="entry-form">
+
+            <select id="examType">
+
+                <option value="Midsem">Midsem</option>
+
+                <option value="Endsem">Endsem</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="examSubject"
+                placeholder="Enter subject name"
+            >
+
+            <input
+                type="date"
+                id="examDate"
+            >
+
+            <button
+                type="button"
+                onclick="addExam()"
+            >
+                Add Exam
+            </button>
+
+        </div>
+
+
+        <!-- EXAM SCHEDULE -->
+
+        <h3>My Exam Schedule</h3>
+
+        <div id="examList">
+
+            No exams added yet.
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         DAILY STUDY ENTRY
+    =========================================== -->
+
+    <section>
+
+        <h2>Daily Study Entry 📚</h2>
+
+        <label for="studyDate">Select Date:</label>
+
+        <input
+            type="date"
+            id="studyDate"
+        >
+
+        <div class="entry-form">
+
+            <select id="category">
+
+                <option value="Python">Python</option>
+
+                <option value="DSA">DSA</option>
+
+                <option value="GATE">GATE</option>
+
+                <option value="College">College Subject</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="topic"
+                placeholder="Enter subject / topic"
+            >
+
+            <input
+                type="number"
+                id="studyHours"
+                placeholder="Hours studied"
+                min="0.5"
+                step="0.5"
+            >
+
+            <button
+                type="button"
+                onclick="addStudy()"
+            >
+                Add Study
+            </button>
+
+        </div>
+
+        <h3>What I studied</h3>
+
+        <div id="studyList"></div>
+
+    </section>
+
+
+    <!-- ==========================================
+         PAST STUDY HISTORY
+    =========================================== -->
+
+    <section>
+
+        <h2>Past Study History 🗓️</h2>
+
+        <p>
+            Search and explore your previous study records.
+        </p>
+
+        <input
+            type="search"
+            id="historySearch"
+            placeholder="Search subject or topic..."
+            oninput="searchHistory()"
+        >
+
+        <div id="historyList"></div>
+
+    </section>
+
+
+    <!-- ==========================================
+         BACKLOG TRACKER
+    =========================================== -->
+
+    <section>
+
+        <h2>Backlog Tracker 📝</h2>
+
+        <input
+            type="text"
+            id="backlogInput"
+            placeholder="Enter pending topic"
+        >
+
+        <input
+            type="number"
+            id="backlogHours"
+            placeholder="Hours required"
+            min="0.5"
+            step="0.5"
+        >
+
+        <label for="backlogDeadline">
+            Deadline:
+        </label>
+
+        <input
+            type="date"
+            id="backlogDeadline"
+        >
+
+        <button
+            type="button"
+            onclick="addBacklog()"
+        >
+            Add Backlog
+        </button>
+
+        <div id="backlogList"></div>
+
+    </section>
+
+
+    <!-- ==========================================
+         DATA BACKUP
+    =========================================== -->
+
+    <section>
+
+        <h2>Study Data & Backup 💾</h2>
+
+        <p>
+            Keep a separate copy of your study records
+            so that you can restore them if browser data is lost.
+        </p>
+
+        <div class="backup-buttons">
+
+            <button
+                type="button"
+                onclick="exportStudyData()"
+            >
+                Download Backup
+            </button>
+
+            <button
+                type="button"
+                onclick="document.getElementById('restoreFile').click()"
+            >
+                Restore Backup
+            </button>
+
+            <input
+                type="file"
+                id="restoreFile"
+                accept=".json,application/json"
+                hidden
+                onchange="importStudyData(event)"
+            >
+
+        </div>
+
+        <!-- NEW: start -->
+
+        <div class="backup-buttons">
+
+            <button type="button" onclick="showBackupText()">
+                Show Backup Text
+            </button>
+
+            <button type="button" onclick="restoreFromText()">
+                Restore From Text
+            </button>
+
+        </div>
+
+        <textarea
+            id="backupText"
+            rows="5"
+            style="width:100%;margin-top:12px;padding:10px;border:1px solid #e8c2cf;border-radius:8px;"
+            placeholder="Press Show Backup Text to copy your data. To restore, paste a backup here and press Restore From Text."
+        ></textarea>
+
+        <!-- NEW: end -->
+
+        <p
+            id="backupStatus"
+            aria-live="polite"
+        ></p>
+
+    </section>
+
+</div>
+<!-- ==========================================
+     FLOWER ANIMATION CONTAINER
+=========================================== -->
+
+<div id="flowerContainer"></div>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

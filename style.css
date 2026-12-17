@@ -1,0 +1,1265 @@
+
+/* ==========================================
+   MY STUDY TRACKER 2026-27
+   Elegant Pink Floral Theme
+========================================== */
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #e8aabd;
+    --dark-pink: #bd718d;
+    --deep-pink: #a75e79;
+    --light-pink: #fff0f4;
+    --pale-pink: #fff8fa;
+    --border-pink: #f1d5df;
+    --text: #59434b;
+    --muted: #987d87;
+    --green: #4b9b6a;
+    --yellow: #dfb34f;
+    --red: #d66d75;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff5f7;
+    background-image:
+        linear-gradient(rgba(190, 145, 155, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190, 145, 155, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-attachment: fixed;
+    color: var(--text);
+    padding: 25px;
+    line-height: 1.5;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+    background: rgba(255, 250, 251, 0.92);
+    border: 1px solid var(--border-pink);
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(180, 115, 140, 0.09);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: var(--dark-pink);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+header > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+section {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border-pink);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 22px 0;
+    box-shadow: 0 4px 15px rgba(190, 120, 150, 0.06);
+}
+
+section h2 {
+    color: var(--dark-pink);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+section h3 {
+    color: var(--deep-pink);
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: linear-gradient(145deg, #fff8fa, #fceaf0);
+    border: 1px solid #f3d5df;
+    padding: 23px 15px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(190, 120, 150, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(190, 120, 150, 0.12);
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--deep-pink);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   INPUTS AND SELECTS
+========================================== */
+
+input,
+select {
+    max-width: 100%;
+    padding: 11px 12px;
+    margin: 6px;
+    border: 1px solid #e8c2cf;
+    border-radius: 8px;
+    background: #fffafb;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 0 3px rgba(232, 170, 189, 0.2);
+}
+
+input::placeholder {
+    color: #b99ca6;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--dark-pink);
+    cursor: pointer;
+}
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    margin: 6px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #d58da5;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #bd718d;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   DAILY TARGET AND ALERT
+========================================== */
+
+.alert-box {
+    padding: 16px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: #e8f6eb;
+    color: #398254;
+    font-weight: bold;
+    border: 1px solid #c8e8d0;
+}
+
+.alert-box.behind {
+    background: #fff0f0;
+    color: #c64f5c;
+    border-color: #f2caca;
+}
+
+/* ==========================================
+   STUDY ENTRY
+========================================== */
+
+.entry-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0 25px;
+}
+
+.entry-form input,
+.entry-form select {
+    flex: 1;
+    min-width: 140px;
+}
+
+.entry-form button {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   STUDY TASK ROWS
+========================================== */
+
+.study-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border-left: 5px solid;
+}
+
+.study-row.done {
+    background: #edf8ef;
+    border-color: #58a876;
+}
+
+.study-row.pending {
+    background: #fff0f0;
+    border-color: #e17c82;
+}
+
+.study-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+}
+
+.study-row button {
+    margin-left: auto;
+}
+
+/* ==========================================
+   CALENDAR VIEW BUTTONS
+========================================== */
+
+.view-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.view-buttons button {
+    min-width: 95px;
+}
+
+.year-selection {
+    margin: 12px 0 18px;
+    text-align: center;
+}
+
+.year-selection label {
+    color: var(--muted);
+    font-weight: bold;
+}
+
+/* ==========================================
+   CALENDAR HEADER
+========================================== */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.calendar-header h3 {
+    color: var(--deep-pink);
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.calendar-header button {
+    padding: 9px 15px;
+    margin: 0;
+}
+
+/* ==========================================
+   PERIOD SUMMARY
+========================================== */
+
+.period-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.period-summary div {
+    background: #fff2f6;
+    border: 1px solid #f4dce5;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.period-summary small {
+    color: var(--muted);
+}
+
+.period-summary h3 {
+    color: var(--deep-pink);
+    margin-top: 7px;
+    font-size: 19px;
+}
+
+/* ==========================================
+   CALENDAR GRID
+========================================== */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 0;
+    color: var(--deep-pink);
+    font-size: 12px;
+}
+
+.calendar-day {
+      color: var(--text);
+   font-family: inherit;
+    min-height: 85px;
+    padding: 8px 3px;
+    text-align: center;
+    border-radius: 9px;
+    background: #fff7f9;
+    cursor: pointer;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.calendar-day:not(.future):hover {
+    transform: translateY(-2px);
+    border-color: #e8aabd;
+}
+
+.calendar-day strong {
+    font-size: 14px;
+}
+
+.calendar-day small {
+    font-size: 10px;
+    color: #806873;
+}
+
+.calendar-day.achieved {
+    background: #dff3e5;
+}
+
+.calendar-day.studied {
+    background: #fff0cf;
+}
+
+.calendar-day.no-study {
+    background: #ffe5e5;
+}
+
+.calendar-day.future {
+    background: #f6f2f3;
+    color: #b9adb1;
+    cursor: default;
+}
+
+.calendar-day.selected {
+    border-color: var(--deep-pink);
+    box-shadow: 0 0 0 2px rgba(189, 113, 141, 0.15);
+}
+
+.calendar-day:disabled {
+    opacity: 0.65;
+}
+
+/* ==========================================
+   YEARLY CALENDAR
+========================================== */
+
+.calendar-grid.year-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mini-month {
+    background: #fff8fa;
+    border: 1px solid #f2dce4;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.mini-month h4 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--deep-pink);
+    font-family: Georgia, serif;
+}
+
+.mini-month .calendar-grid {
+    gap: 3px;
+}
+
+.mini-month .calendar-day {
+    min-height: 38px;
+    padding: 2px;
+    gap: 1px;
+}
+
+.mini-month .calendar-day strong {
+    font-size: 11px;
+}
+
+.mini-month .calendar-day small {
+    font-size: 8px;
+}
+
+/* ==========================================
+   CALENDAR LEGEND
+========================================== */
+
+.legend {
+    margin-top: 17px;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+}
+
+.green-dot,
+.yellow-dot,
+.red-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 3px;
+}
+
+.green-dot {
+    background: #58a876;
+}
+
+.yellow-dot {
+    background: #dfb34f;
+}
+
+.red-dot {
+    background: #d66d75;
+}
+
+/* ==========================================
+   HISTORY
+========================================== */
+
+.history-row {
+    padding: 14px;
+    border-bottom: 1px solid #f1dfe5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.history-row:last-child {
+    border-bottom: none;
+}
+
+.history-row button {
+    margin: 0;
+}
+
+#historySearch {
+    width: min(100%, 450px);
+    margin: 8px 0 15px;
+}
+
+/* ==========================================
+   BACKLOG TRACKER
+========================================== */
+
+#backlogList {
+    margin-top: 18px;
+}
+
+.backlog-row {
+    padding: 14px;
+    margin: 10px 0;
+    background: #fff7f9;
+    border: 1px solid #f1d5df;
+    border-radius: 10px;
+}
+
+/* ==========================================
+   BACKUP AND RESTORE
+========================================== */
+
+.backup-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.backup-buttons button {
+    min-width: 150px;
+}
+
+#backupStatus {
+    margin-top: 12px;
+    color: var(--deep-pink);
+    font-size: 13px;
+}
+
+/* ==========================================
+   VINTAGE PINK ANALOG CLOCK
+========================================== */
+
+.clock-widget {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 22px auto;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+/* CLOCK FACE */
+
+.analog-clock {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fffaf0;
+    border: 10px solid #f3b6c8;
+    box-shadow:
+        0 5px 18px rgba(233, 181, 199, 0.5),
+        inset 0 0 0 3px #fbe0e8;
+}
+
+/* ROMAN NUMERALS */
+
+.clock-number {
+    position: absolute;
+    color: #bd7893;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    width: 30px;
+    height: 25px;
+    text-align: center;
+    line-height: 25px;
+}
+
+.n12 { top: 8px; left: 50%; transform: translateX(-50%); }
+.n1 { top: 24px; right: 35px; }
+.n2 { top: 57px; right: 14px; }
+.n3 { top: 50%; right: 5px; transform: translateY(-50%); }
+.n4 { bottom: 57px; right: 14px; }
+.n5 { bottom: 24px; right: 35px; }
+.n6 { bottom: 7px; left: 50%; transform: translateX(-50%); }
+.n7 { bottom: 24px; left: 35px; }
+.n8 { bottom: 57px; left: 14px; }
+.n9 { top: 50%; left: 5px; transform: translateY(-50%); }
+.n10 { top: 57px; left: 14px; }
+.n11 { top: 24px; left: 35px; }
+
+/* CLOCK HANDS */
+
+.clock-hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+    border-radius: 10px;
+    z-index: 5;
+}
+
+.hour-hand {
+    width: 6px;
+    height: 48px;
+    background: #a65d7b;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 68px;
+    background: #a65d7b;
+}
+
+.second-hand {
+    width: 2px;
+    height: 78px;
+    background: #ee8da9;
+}
+
+.clock-center {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ed9bb6;
+    border: 2px solid white;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* DIGITAL CLOCK */
+
+.digital-time {
+    text-align: center;
+}
+
+.digital-time p {
+    color: var(--deep-pink);
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+.digital-time h3 {
+    color: #c47797;
+    font-size: 27px;
+    margin: 7px 0;
+}
+
+.digital-time small {
+    color: var(--muted);
+}
+
+/* ==========================================
+   SUNFLOWER AND FALLING PETALS
+========================================== */
+
+.flower-celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+    background: rgba(255, 245, 249, 0.08);
+}
+
+/* SUNFLOWER */
+
+.sunflower {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 150px;
+    height: 190px;
+    transform: translate(-50%, -50%);
+    animation: flowerRise 1s ease-out both;
+}
+
+.sunflower-head {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    left: 20px;
+    top: 0;
+    transform: scale(0);
+    animation: bloomOpen 1.6s cubic-bezier(.2, .8, .3, 1.2) forwards;
+}
+
+.sunflower-petal {
+    position: absolute;
+    width: 25px;
+    height: 49px;
+    left: 42.5px;
+    top: 4px;
+    border-radius: 90% 90% 45% 45%;
+    background: linear-gradient(to bottom, #f9d46b, #e9a936);
+    transform-origin: 12.5px 51px;
+    transform: rotate(var(--angle)) scaleY(0.2);
+    animation: petalOpen 0.65s ease-out forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.sunflower-centre {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    left: 33.5px;
+    top: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #79502d 0%, #56351f 75%);
+    border: 3px solid #9a6936;
+    z-index: 2;
+    transform: scale(0);
+    animation: centreAppear 0.5s ease 0.9s forwards;
+}
+
+/* STEM */
+
+.sunflower-stem {
+    position: absolute;
+    width: 7px;
+    height: 78px;
+    background: linear-gradient(to right, #477b42, #83a85e);
+    left: 72px;
+    top: 99px;
+    border-radius: 10px;
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: stemGrow 1s ease 0.7s forwards;
+}
+
+/* LEAVES */
+
+.sunflower-leaf {
+    position: absolute;
+    width: 37px;
+    height: 19px;
+    background: linear-gradient(120deg, #8eae69, #4d7e45);
+    border-radius: 100% 0 100% 0;
+    top: 137px;
+    opacity: 0;
+    animation: leavesAppear 0.7s ease 1.4s forwards;
+}
+
+.leaf-left {
+    left: 37px;
+    transform: rotate(20deg);
+}
+
+.leaf-right {
+    left: 77px;
+    transform: rotate(75deg) scaleX(-1);
+}
+
+/* FALLING PINK PETALS */
+
+.falling-petal {
+    position: absolute;
+    top: -35px;
+    display: block;
+    border-radius: 90% 0 90% 0;
+    background: linear-gradient(135deg, #f9c5d7, #e98eaf);
+    opacity: 0;
+    animation: pinkPetalFall linear forwards;
+}
+
+/* CELEBRATION MESSAGE */
+
+.flower-message {
+    position: absolute;
+    top: 61%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a75e79;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    animation: messageAppear 1s ease 1.6s forwards;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes flowerRise {
+    from {
+        margin-top: 35px;
+        opacity: 0;
+    }
+
+    to {
+        margin-top: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes bloomOpen {
+    from {
+        transform: scale(0) rotate(-35deg);
+    }
+
+    to {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes petalOpen {
+    to {
+        transform: rotate(var(--angle)) scaleY(1);
+    }
+}
+
+@keyframes centreAppear {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes stemGrow {
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes leavesAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pinkPetalFall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(540deg);
+        opacity: 0.1;
+    }
+}
+
+@keyframes messageAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .period-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-grid.year-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 62px;
+        padding: 5px 1px;
+    }
+
+    .calendar-day small {
+        font-size: 8px;
+    }
+
+    .entry-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .entry-form input,
+    .entry-form select,
+    .entry-form button {
+        width: 100%;
+        margin: 4px 0;
+    }
+
+    .clock-widget {
+        gap: 12px;
+    }
+
+    .analog-clock {
+        width: 190px;
+        height: 190px;
+    }
+
+    .backup-buttons {
+        flex-direction: column;
+    }
+
+    .backup-buttons button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .calendar-grid.year-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-header h3 {
+        font-size: 16px;
+    }
+
+    .analog-clock {
+        width: 175px;
+        height: 175px;
+    }
+
+    .clock-number {
+        font-size: 13px;
+    }
+
+    .digital-time h3 {
+        font-size: 23px;
+    }
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   EXAM PLANNER
+========================================== */
+
+.exam-countdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0 25px;
+}
+
+.exam-countdown .card {
+    min-width: 0;
+}
+
+.exam-countdown .card p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+#examList {
+    margin-top: 15px;
+}
+
+.exam-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    margin: 10px 0;
+    background: #fff7f9;
+    border: 1px solid #f1d5df;
+    border-left: 5px solid #bd718d;
+    border-radius: 10px;
+}
+
+.exam-row.midsem {
+    border-left-color: #d58da5;
+}
+
+.exam-row.endsem {
+    border-left-color: #9c779e;
+}
+
+.exam-details {
+    flex: 1;
+    min-width: 150px;
+}
+
+.exam-details strong {
+    color: var(--deep-pink);
+}
+
+.exam-details small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.exam-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.exam-actions button {
+    margin: 2px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.exam-label {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #9c5875;
+    background: #fce3ec;
+    border-radius: 4px;
+    padding: 2px 3px;
+    font-size: 9px;
+    line-height: 1.3;
+    font-weight: bold;
+}
+
+.calendar-day.has-exam {
+    border-color: #d58da5;
+}
+
+@media (max-width: 700px) {
+    .exam-countdown {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-row {
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================
+   EXAM PERIOD PLANNER
+========================================== */
+
+.exam-period-planner {
+    background: linear-gradient(145deg, #fff9fb, #fff0f4);
+    border: 1px solid var(--border-pink);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.exam-period-planner > h3 {
+    color: var(--deep-pink);
+    font-family: Georgia, serif;
+    margin-bottom: 8px;
+}
+
+.exam-period-planner > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.exam-period-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #f1d5df;
+    border-radius: 11px;
+    padding: 17px;
+    margin: 14px 0;
+}
+
+.exam-period-card h4 {
+    color: var(--deep-pink);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.exam-period-card label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0 3px;
+}
+
+.exam-period-card input[type="date"] {
+    width: min(100%, 260px);
+    margin: 4px 0 8px;
+}
+
+#examPeriodStatus {
+    min-height: 20px;
+    margin-top: 10px;
+    color: var(--deep-pink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Calendar examination-period indicators */
+
+.calendar-day.midsem-period {
+    background: #fce4ed;
+    border-color: #d58da5;
+}
+
+.calendar-day.endsem-period {
+    background: #eee3f3;
+    border-color: #a88aaf;
+}
+
+.calendar-day.midsem-period.endsem-period {
+    background: linear-gradient(
+        135deg,
+        #fce4ed 50%,
+        #eee3f3 50%
+    );
+}
+
+.exam-period-label {
+    display: block;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #985b78;
+    overflow-wrap: anywhere;
+}
+
+.exam-period-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.midsem-period-dot,
+.endsem-period-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+}
+
+.midsem-period-dot {
+    background: #d58da5;
+}
+
+.endsem-period-dot {
+    background: #a88aaf;
+}
+
+@media (max-width: 700px) {
+
+    .exam-period-planner {
+        padding: 14px;
+    }
+
+    .exam-period-card {
+        padding: 13px;
+    }
+
+    .exam-period-card input[type="date"] {
+        width: 100%;
+    }
+
+}
+@media (max-width: 700px) {
+    .mini-month .calendar-day small { display: none; }
+    .mini-month .calendar-day { min-height: 34px; }
+}
+@media (max-width: 480px) {
+    .calendar-day .day-tasks { display: none; }
+    .calendar-day { min-height: 56px; }
+    .calendar-day .exam-label,
+    .calendar-day .exam-period-label { font-size: 8px; }
+}
+
+@media (max-width: 700px) {
+    .mini-month .calendar-day small { display: none; }
+    .mini-month .calendar-day { min-height: 34px; }
+}
+
+@media (max-width: 480px) {
+    .calendar-day .day-tasks { display: none; }
+    .calendar-day { min-height: 56px; }
+    .calendar-day .exam-label,
+    .calendar-day .exam-period-label { font-size: 8px; }
+}
